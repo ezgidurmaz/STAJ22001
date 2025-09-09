@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini E-Ticaret</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="brand">🛍️<span>Alışveriş</span></div>
+  <div class="controls">
+    <input id="searchInput" type="search" placeholder="Ürün ara..." />
+    <select id="categorySelect">
+      <option value="">Tüm Kategoriler</option>
+      <option value="elektronik">Elektronik</option>
+      <option value="aksesuar">Aksesuar</option>
+      <option value="kırtasiye">Kırtasiye</option>
+      <option value="giyim">Giyim</option>
+    </select>
+    <button id="cartBtn" class="cart-btn">Sepet <span id="cartCount" class="badge">0</span></button>
+  </div>
+</header>
+
+<main class="container">
+  <section id="productGrid" class="grid"></section>
+</main>
+
+<!-- Sepet Modal -->
+<div id="cartModal" class="modal hidden">
+  <div class="modal-content">
+    <button class="close" data-close="cart">×</button>
+    <h2>Sepetim</h2>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="totals">
+      <div><span>Ara Toplam</span><span id="subtotal">₺0,00</span></div>
+      <div><span>KDV (%20)</span><span id="vat">₺0,00</span></div>
+      <div><span>Kargo</span><span id="shipping">₺0,00</span></div>
+      <div class="grand"><span>Genel Toplam</span><span id="grandTotal">₺0,00</span></div>
+    </div>
+    <div class="modal-actions">
+      <button id="clearCart" class="btn ghost">Sepeti Temizle</button>
+      <button id="checkoutBtn" class="btn primary">Satın Al</button>
+    </div>
+  </div>
+</div>
+
+<!-- Ürün Detay Modal -->
+<div id="productModal" class="modal hidden">
+  <div class="modal-content compact">
+    <button class="close" data-close="product">×</button>
+    <div class="modal-body">
+      <img id="modalImg" src="" alt="" class="modal-img">
+      <div class="modal-info">
+        <h2 id="modalTitle">Ürün Adı</h2>
+        <p id="modalDesc"></p>
+        <ul id="modalFeatures"></ul>
+        <p id="modalPrice" class="price"></p>
+        <button id="modalAddBtn" class="btn primary">Sepete Ekle</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sepete eklendi Toast -->
+<div id="toast" class="toast hidden">Sepete eklendi ✅</div>
+
+<!-- Checkout Modal -->
+<div id="checkoutModal" class="modal hidden">
+  <div class="modal-content wide">
+    <button class="close" data-close="checkout">×</button>
+    <h2>Ödeme</h2>
+    <form id="checkoutForm" class="form-grid" novalidate>
+      <div class="field"><label>Ad Soyad</label><input name="fullname" required placeholder="Ad Soyad"/></div>
+      <div class="field"><label>E-posta</label><input name="email" type="email" required placeholder="ornek@mail.com"/></div>
+      <div class="field"><label>Telefon</label><input name="phone" type="tel" required placeholder="05xx xxx xx xx"/></div>
+      <div class="field"><label>Adres</label><input name="address" required placeholder="Mahalle, cadde, no..."/></div>
+      <div class="field"><label>Şehir</label><input name="city" required placeholder="İstanbul"/></div>
+      <div class="field"><label>Posta Kodu</label><input name="zip" required placeholder="34000"/></div>
+      <div class="divider"></div>
+      <div class="field"><label>Kart Numarası</label><input name="card" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" required/></div>
+      <div class="field"><label>Son Kullanma</label><input name="exp" placeholder="AA/YY" maxlength="5" required/></div>
+      <div class="field"><label>CVV</label><input name="cvv" inputmode="numeric" maxlength="4" placeholder="123" required/></div>
+
+      <div class="summary">
+        <h3>Sipariş Özeti</h3>
+        <ul id="summaryList"></ul>
+        <div class="summary-total">
+          <span>Ödeyeceğiniz</span><strong id="summaryGrand">₺0,00</strong>
+        </div>
+        <button type="submit" class="btn primary block">Ödemeyi Onayla</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div id="successModal" class="modal hidden">
+  <div class="modal-content success">
+    <h2>✅ Siparişiniz Alındı</h2>
+    <p>Sipariş Numaranız: <strong id="orderId">—</strong></p>
+    <button class="btn primary" id="closeSuccess">Tamam</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+/*ezgi*/
+function ezgiToggleServiceDetails(id) {
+    const el = document.getElementById(id);
+    el.style.display = (el.style.display === "block") ? "none" : "block";
+  }
+
+  function ezgiOpenImage(src) {
+    const lightbox = document.getElementById('ezgi-lightbox');
+    const lightboxImg = document.getElementById('ezgi-lightbox-img');
+    lightboxImg.src = src;
+    lightbox.style.display = 'flex';
+  }
+
+  function ezgiCloseImage() {
+    document.getElementById('ezgi-lightbox').style.display = 'none';
+  }
+  /*randevu*/
+  document.getElementById("ezgi-randevu-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const isim = document.getElementById("randevu-isim").value.trim();
+  const telefon = document.getElementById("randevu-tel").value.trim();
+  const hizmet = document.getElementById("randevu-hizmet").value;
+  const tarih = document.getElementById("randevu-tarih").value;
+  const not = document.getElementById("randevu-not").value.trim();
+
+  if (!isim || !telefon || !hizmet || !tarih) {
+    alert("Lütfen tüm zorunlu alanları doldurun.");
+    return;
+  }
+
+  let mesaj = `Merhaba!%0ARandevu talebi:%0A- İsim: ${encodeURIComponent(isim)}%0A- Telefon: ${encodeURIComponent(telefon)}%0A- Hizmet: ${encodeURIComponent(hizmet)}%0A- Tarih: ${encodeURIComponent(tarih)}`;
+  if (not) {
+    mesaj += `%0A- Not: ${encodeURIComponent(not)}`;
+  }
+
+  const whatsappNumara = "905462973358";
+  const url = `https://wa.me/${whatsappNumara}?text=${mesaj}`;
+
+  window.open(url, "_blank");
+});
+
+
+

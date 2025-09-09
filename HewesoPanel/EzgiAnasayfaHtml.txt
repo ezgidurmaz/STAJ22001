@@ -1,0 +1,89 @@
+<div class="ezgi-kampanya-kutusu">
+<p>✨ Bu ay <strong>Cilt Bakımı</strong> %20 indirimli! Fırsatı ka&ccedil;ırmayın!</p>
+<button id="ezgi-indirim-btn" style="margin-top: 10px; padding: 10px 20px; background: #d6336c; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 16px;">İndirim Kodunu Al</button>
+<p id="ezgi-indirim-kod" style="margin-top: 10px; font-weight: bold; color: #80002f;"></p>
+<script type="text/javascript">// <![CDATA[
+    (function(){
+      const kodlar = [
+        "EZGI20OFF",
+        "SALON2025",
+        "GUZELLIK20",
+        "INDIRIM20",
+        "CILTBAKIM20"
+      ];
+      const buton = document.getElementById("ezgi-indirim-btn");
+      const kodAlani = document.getElementById("ezgi-indirim-kod");
+
+      buton.addEventListener("click", function() {
+        const rastgeleKod = kodlar[Math.floor(Math.random() * kodlar.length)];
+        kodAlani.textContent = "İndirim Kodunuz: " + rastgeleKod;
+      });
+    })();
+// ]]></script>
+</div>
+<!-- SSS ve Çalışma Saatleri yan yana -->
+<div class="ezgi-side-by-side"><!-- Sıkça Sorulan Sorular -->
+<div class="ezgi-sss">
+<h2>Sık&ccedil;a Sorulan Sorular</h2>
+<div class="ezgi-sss-item"><button class="ezgi-sss-btn">Lazer epilasyon ka&ccedil; seansta biter?</button>
+<div class="ezgi-sss-content">
+<p>Genellikle 6-8 seansta istenilen sonu&ccedil; alınır. Seans sayısı kişiye g&ouml;re değişebilir.</p>
+</div>
+</div>
+<div class="ezgi-sss-item"><button class="ezgi-sss-btn">Randevu almadan gelebilir miyim?</button>
+<div class="ezgi-sss-content">
+<p>Yoğunluğa bağlı olarak randevu almadan da gelebilirsiniz, ancak &ouml;nerimiz randevu almanızdır.</p>
+</div>
+</div>
+<div class="ezgi-sss-item"><button class="ezgi-sss-btn">Cilt bakımından sonra nelere dikkat etmeliyim?</button>
+<div class="ezgi-sss-content">
+<p>G&uuml;neş ışınlarından korunmalı ve &ouml;nerilen &uuml;r&uuml;nleri kullanmalısınız.</p>
+</div>
+</div>
+</div>
+<!-- Çalışma Saatleri -->
+<div class="ezgi-calisma-saatleri">
+<h2>&Ccedil;alışma Saatlerimiz</h2>
+<ul>
+<li><strong>Hafta İ&ccedil;i:</strong> 09:00 - 19:00</li>
+<li><strong>Cumartesi:</strong> 10:00 - 18:00</li>
+<li><strong>Pazar:</strong> Kapalı</li>
+</ul>
+</div>
+</div>
+<!-- Harita -->
+<div class="ezgi-harita">
+<h2>Salonumuzun Konumu</h2>
+<iframe width="100%" height="350" style="border: 0; border-radius: 12px;" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3003.8316743902847!2d27.798146175906478!3d41.16002417132972!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14b4e6e224a23e8d%3A0x8c32e27a7508d7bc!2s%C3%87orlu%20Municipality!5e0!3m2!1sen!2str!4v1751889815075!5m2!1sen!2str" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+<script type="text/javascript">// <![CDATA[
+  // İndirim kodu butonu
+  (function(){
+    const kodlar = [
+      "EZGI20OFF",
+      "SALON2025",
+      "GUZELLIK20",
+      "INDIRIM20",
+      "CILTBAKIM20"
+    ];
+    const buton = document.getElementById("ezgi-indirim-btn");
+    const kodAlani = document.getElementById("ezgi-indirim-kod");
+
+    buton.addEventListener("click", function() {
+      const rastgeleKod = kodlar[Math.floor(Math.random() * kodlar.length)];
+      kodAlani.textContent = "İndirim Kodunuz: " + rastgeleKod;
+    });
+  })();
+
+  // SSS açılır kapanır
+  document.querySelectorAll(".ezgi-sss-btn").forEach(button => {
+    button.addEventListener("click", () => {
+      const content = button.nextElementSibling;
+      if(content.style.maxHeight){
+        content.style.maxHeight = null;
+      } else {
+        document.querySelectorAll(".ezgi-sss-content").forEach(c => c.style.maxHeight = null);
+        content.style.maxHeight = content.scrollHeight + "px";
+      }
+    });
+  });
+// ]]></script>

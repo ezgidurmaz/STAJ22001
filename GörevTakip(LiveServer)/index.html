@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Görev Listesi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+  <div class="container">
+
+    <h1>Görev Listesi</h1>
+
+    <!-- Auth alanı -->
+    <div class="auth-area">
+      <button id="loginBtn" class="google-btn">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="google-logo"> Google ile Giriş
+      </button>
+      <button id="logoutBtn" class="logout-btn" style="display:none;">Çıkış Yap</button>
+      <span id="userInfo"></span>
+    </div>
+
+    <!-- Görev alanı (başlangıçta gizli) -->
+    <div id="taskContainer" style="display:none;">
+
+      <!-- Tema Seçici -->
+      <div class="theme-selector">
+        Tema: 
+        <button onclick="setTheme('light')">Açık</button>
+        <button onclick="setTheme('dark')">Koyu</button>
+        <button onclick="setTheme('purple')">Mor</button>
+        <button onclick="setTheme('green')">Yeşil</button>
+      </div>
+
+      <!-- Görev Ekleme -->
+      <div class="input-area">
+        <input type="text" id="taskInput" placeholder="Görev ekle...">
+        <select id="categorySelect">
+          <option value="personal">Kişisel</option>
+          <option value="work">İş</option>
+          <option value="school">Okul</option>
+        </select>
+        <select id="prioritySelect">
+          <option value="low">Düşük</option>
+          <option value="medium">Orta</option>
+          <option value="high">Yüksek</option>
+        </select>
+        <input type="date" id="dateInput">
+        <button id="addBtn">+</button>
+      </div>
+
+      <!-- Filtreler -->
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Tümü</button>
+        <button class="filter-btn" data-filter="active">Aktif</button>
+        <button class="filter-btn" data-filter="completed">Tamamlanan</button>
+        <button class="filter-btn" data-filter="personal">Kişisel</button>
+        <button class="filter-btn" data-filter="work">İş</button>
+        <button class="filter-btn" data-filter="school">Okul</button>
+      </div>
+
+      <!-- Görev Listesi -->
+      <ul id="taskList"></ul>
+      <button class="action-btn" id="clearCompleted">Tamamlananları Sil</button>
+    </div>
+
+  </div>
+
+  <!-- Firebase -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB25gajU2bMPimq1_vgzlSN7_VftKvug0M",
+      authDomain: "gorevtakip-3892d.firebaseapp.com",
+      projectId: "gorevtakip-3892d",
+      storageBucket: "gorevtakip-3892d.appspot.com",
+      messagingSenderId: "404461205022",
+      appId: "1:404461205022:web:029350950050a715eaa00f",
+      measurementId: "G-Y2TZY6B2DR"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth();
+
+    const loginBtn = document.getElementById("loginBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const userInfo = document.getElementById("userInfo");
+    const taskContainer = document.getElementById("taskContainer");
+
+    loginBtn.addEventListener("click", () => {
+      const provider = new GoogleAuthProvider();
+      signInWithPopup(auth, provider)
+        .then(result => {
+          userInfo.textContent = `Merhaba, ${result.user.displayName}`;
+          loginBtn.style.display = "none";
+          logoutBtn.style.display = "inline-block";
+          taskContainer.style.display = "block";
+        })
+        .catch(error => alert("Giriş yapılamadı, tekrar deneyin."));
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      signOut(auth).then(() => {
+        userInfo.textContent = "";
+        loginBtn.style.display = "inline-block";
+        logoutBtn.style.display = "none";
+        taskContainer.style.display = "none";
+      });
+    });
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

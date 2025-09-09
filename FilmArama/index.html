@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Film Arama Uygulaması</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="search-bar">
+    <input type="text" id="movieInput" placeholder="Film adı girin..." />
+    <button id="searchBtn">Ara</button>
+  </div>
+
+  <div id="movies" class="movie-list"></div>
+
+  <!-- Modal -->
+  <div id="movieModal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeModal">&times;</button>
+      <div id="modalDetails"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

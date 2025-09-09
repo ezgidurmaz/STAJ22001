@@ -1,0 +1,72 @@
+[
+  {
+    "question": "Türkiye'nin başkenti neresidir?",
+    "options": ["Ankara", "İstanbul", "İzmir", "Bursa"],
+    "answer": "Ankara",
+    "difficulty": "kolay",
+    "category": "genel"
+  },
+  {
+    "question": "JavaScript bir ______ dilidir?",
+    "options": ["Programlama", "İşletim", "Veritabanı", "Tasarım"],
+    "answer": "Programlama",
+    "difficulty": "orta",
+    "category": "bilgisayar"
+  },
+  {
+    "question": "Dünya'nın en büyük gezegeni hangisidir?",
+    "options": ["Jüpiter", "Mars", "Dünya", "Venüs"],
+    "answer": "Jüpiter",
+    "difficulty": "kolay",
+    "category": "bilim"
+  },
+  {
+    "question": "Futbol Dünya Kupası'nı en çok hangi ülke kazanmıştır?",
+    "options": ["Brezilya", "Almanya", "İtalya", "Arjantin"],
+    "answer": "Brezilya",
+    "difficulty": "orta",
+    "category": "spor"
+  },
+  {
+    "question": "HTML web sayfalarında neyi tanımlar?",
+    "options": ["Yapıyı", "Stili", "Sunucuyu", "Veritabanını"],
+    "answer": "Yapıyı",
+    "difficulty": "kolay",
+    "category": "bilgisayar"
+  },
+  {
+    "question": "Su kaç derecede donar?",
+    "options": ["0°C", "100°C", "32°C", "-1°C"],
+    "answer": "0°C",
+    "difficulty": "kolay",
+    "category": "bilim"
+  },
+  {
+    "question": "Atatürk hangi yıl Cumhuriyet'i ilan etti?",
+    "options": ["1923", "1919", "1938", "1920"],
+    "answer": "1923",
+    "difficulty": "orta",
+    "category": "genel"
+  },
+  {
+    "question": "Python dilinde bir değişkeni tanımlamak için hangi karakter kullanılmaz?",
+    "options": ["Harflar", "Rakamlar", "Boşluk", "Alt çizgi"],
+    "answer": "Boşluk",
+    "difficulty": "orta",
+    "category": "bilgisayar"
+  },
+  {
+    "question": "Maraton koşusu kaç kilometredir?",
+    "options": ["42 km", "21 km", "50 km", "10 km"],
+    "answer": "42 km",
+    "difficulty": "zor",
+    "category": "spor"
+  },
+  {
+    "question": "Güneş sistemindeki en küçük gezegen hangisidir?",
+    "options": ["Merkür", "Mars", "Venüs", "Plüton"],
+    "answer": "Merkür",
+    "difficulty": "zor",
+    "category": "bilim"
+  }
+]

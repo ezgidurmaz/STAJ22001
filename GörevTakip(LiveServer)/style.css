@@ -1,0 +1,299 @@
+/* Genel ayarlar */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 50px 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  transition: background 0.5s, color 0.5s;
+}
+
+.container {
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  width: 400px;
+  transition: background 0.5s, color 0.5s;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Tema seçici */
+.theme-selector {
+  margin-bottom: 15px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.theme-selector button {
+  cursor: pointer;
+  padding: 5px 8px;
+  border: none;
+  border-radius: 5px;
+  background: #667eea;
+  color: white;
+}
+.theme-selector button:hover { background: #5565c1; }
+
+/* Auth / Google giriş butonu */
+.auth-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+.google-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #4285F4;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.google-btn:hover { background: #357ae8; }
+.google-logo { width: 18px; height: 18px; }
+.logout-btn {
+  padding: 8px 12px;
+  background: #ff4757;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.logout-btn:hover { background: #e04e4e; }
+
+/* Giriş yapan kullanıcı bilgisi */
+#userInfo {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* Görev ekleme alanı */
+.input-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+#taskInput {
+  flex: 2;
+  min-width: 120px;
+  padding: 10px;
+  border: 2px solid #667eea;
+  border-radius: 8px;
+  outline: none;
+}
+#categorySelect, #prioritySelect, #dateInput {
+  flex: 1;
+  min-width: 80px;
+  padding: 10px;
+  border: 2px solid #667eea;
+  border-radius: 8px;
+}
+#addBtn {
+  padding: 0 15px;
+  background: #667eea;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: 18px;
+  transition: 0.3s;
+}
+#addBtn:hover { background: #5565c1; }
+
+/* Görev listesi */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+li {
+  background: #f9f9f9;
+  margin: 8px 0;
+  padding: 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.4s ease;
+  opacity: 0;
+  transform: translateY(-20px);
+}
+li.show { opacity: 1; transform: translateY(0); }
+li.completed {
+  background: #e6ffe6;
+  text-decoration: line-through;
+  color: #666;
+}
+
+.checkbox { margin-right: 10px; cursor: pointer; font-size: 18px; }
+.task-text { flex: 1; }
+
+li.personal { border-left: 6px solid #4caf50; }
+li.work { border-left: 6px solid #2196f3; }
+li.school { border-left: 6px solid #ff9800; }
+
+.delete-btn {
+  background: #ff6b6b;
+  border: none;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.delete-btn:hover { background: #e04e4e; }
+
+.category-label {
+  background: rgba(0,0,0,0.1);
+  color: #333;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  margin-left: 8px;
+  text-transform: capitalize;
+}
+.priority-label {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  margin-left: 6px;
+  color: white;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+.priority-low { background: #2ecc71; }
+.priority-medium { background: #f39c12; }
+.priority-high { background: #e74c3c; }
+
+.date-label {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  margin-left: 6px;
+  color: #333;
+  background: #eee;
+}
+
+/* Filtreler */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 15px 0;
+}
+.filter-btn {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  background: #eee;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 13px;
+}
+.filter-btn.active {
+  background: #667eea;
+  color: white;
+}
+
+.action-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #ff4757;
+  color: white;
+  transition: 0.3s;
+}
+.action-btn:hover { background: #d63031; }
+
+li.dragging {
+  opacity: 0.5;
+  transform: scale(1.05);
+  border: 2px dashed #667eea;
+}
+
+/* Responsive */
+@media (max-width: 450px) {
+  .input-area { flex-direction: column; }
+  #taskInput, #categorySelect, #prioritySelect, #dateInput, #addBtn { width: 100%; margin: 5px 0; border-radius: 8px; }
+  .filters { flex-direction: column; }
+  .filter-btn { flex: 1; }
+}
+
+/* Temalar ve kontrast ayarı */
+body.light-theme {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #333;
+}
+body.light-theme li { background: #f9f9f9; color: #333; }
+body.light-theme .auth-area,
+body.light-theme #userInfo { color: #333; }
+
+body.dark-theme { background: #222; color: #eee; }
+body.dark-theme li { background: #333; color: #eee; }
+body.dark-theme .auth-area,
+body.dark-theme #userInfo { color: black; }
+
+body.purple-theme { background: #6a0dad; color: #fff; }
+body.purple-theme li { background: #7b2fcf; color: #fff; }
+body.purple-theme .auth-area,
+body.purple-theme #userInfo { color: black; }
+
+body.green-theme { background: #2ecc71; color: #fff; }
+body.green-theme li { background: #27ae60; color: black; }
+body.green-theme .auth-area,
+body.green-theme #userInfo { color: black; }
+/* Başlık renkleri temalara göre */
+body.light-theme h1 {
+  color: black; /* açık tema için koyu renk */
+}
+
+body.dark-theme h1 {
+  color: black; /* koyu tema için beyaz */
+}
+
+body.purple-theme h1 {
+  color: black; /* mor tema için sarı ton */
+}
+
+body.green-theme h1 {
+  color: black; /* yeşil tema için beyaz */
+}
+
+
+/* Etiketler (kategori, priority, tarih) */
+body.dark-theme .category-label,
+body.dark-theme .priority-label,
+body.dark-theme .date-label,
+body.purple-theme .category-label,
+body.purple-theme .priority-label,
+body.purple-theme .date-label,
+body.green-theme .category-label,
+body.green-theme .priority-label,
+body.green-theme .date-label {
+  background: rgba(0,0,0,0.2);
+  color: #fff;
+}
